@@ -15,6 +15,9 @@
 - 添加字库前评估 Flash 与内部 RAM 影响；ESP32-C3 无 PSRAM。
 - 不提交许可不允许分发的字库。
 
+[`fonts/pb_font_16.c`](fonts/pb_font_16.c) 是太空弹球菜单用的 16 像素字库（约 90 KB Flash），字符表见 [`fonts/pb_font_16_symbols.txt`](fonts/pb_font_16_symbols.txt)。字形来自思源黑体 CN Regular（SIL OFL 1.1）。用 lv_font_conv 1.5.3 按同日历字库的方式从 symbols 文件重新生成。
+
+
 ## 图片（images）
 
 可复用的源图与生成的显示资产放在 `images/`。

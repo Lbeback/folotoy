@@ -86,6 +86,16 @@ run_static_checks() {
     "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
         tests/test_key_guard.c -o "${test_dir}/test_key_guard"
     "${test_dir}/test_key_guard"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain -lm \
+        tests/test_pb_physics.c main/pb_physics.c -o "${test_dir}/test_pb_physics"
+    "${test_dir}/test_pb_physics"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain -lm \
+        tests/test_pb_game.c main/pb_game.c main/pb_physics.c -o "${test_dir}/test_pb_game"
+    "${test_dir}/test_pb_game"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain -lm \
+        tests/test_pb_store.c main/pb_store.c main/pb_game.c main/pb_physics.c \
+        -o "${test_dir}/test_pb_store"
+    "${test_dir}/test_pb_store"
     "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/bsp/src \
         tests/test_bsp_display_rounding.c components/bsp/src/bsp_display_rounding.c \
         -o "${test_dir}/test_bsp_display_rounding"

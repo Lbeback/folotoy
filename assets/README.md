@@ -17,6 +17,9 @@ Store reusable font files and generated font sources in `fonts/`.
 - Check Flash and internal-RAM impact before adding a font; the ESP32-C3 has no PSRAM.
 - Do not commit fonts whose license does not permit redistribution.
 
+[`fonts/pb_font_16.c`](fonts/pb_font_16.c) is the 16 px pinball menu font (~90 KB Flash). Characters are listed in [`fonts/pb_font_16_symbols.txt`](fonts/pb_font_16_symbols.txt). Outlines are Source Han Sans CN Regular (SIL OFL 1.1). Rebuild with lv_font_conv 1.5.3 from the symbols file the same way as other subset fonts.
+
+
 ## Images
 
 Store reusable source images and generated display assets in `images/`.
